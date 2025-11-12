@@ -1,0 +1,370 @@
+/* ---------------------------------
+   Global Styles & Theme
+   ---------------------------------
+*/
+
+/* Import Google Fonts: Lora (serif) and Lato (sans-serif) */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* Define our color palette as CSS variables */
+:root {
+    --bg-cream: #FFF9E3;
+    --text-charcoal: #454545;
+    --accent-pink: #FADADD;
+    --accent-mint: #D1F2EB;
+    --accent-pink-dark: #f0c6c6;
+    --white: #ffffff;
+}
+
+/* Basic CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* This makes the #hash-link scrolling smooth */
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-charcoal);
+    line-height: 1.7;
+
+    /* NEW: Subtle dotted pattern using our pink color at 10% opacity */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23FADADD' fill-opacity='0.1' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Lora', serif;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.5rem; }
+
+p {
+    margin-bottom: 1.25rem;
+}
+
+a {
+    color: var(--text-charcoal);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-pink-dark);
+}
+
+/* ---------------------------------
+   Header & Navigation
+   ---------------------------------
+*/
+header {
+    background-color: var(--accent-pink);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+
+nav ul li {
+    margin: 0.5rem 1.5rem;
+}
+
+nav ul li a {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+/* ---------------------------------
+   Main Content & Sections
+   ---------------------------------
+*/
+
+/* NEW: Gentle fade-in animation for the main content */
+main {
+    animation: fadeInPage 0.8s ease-in-out;
+}
+
+.content-section {
+    max-width: 900px;
+    margin: 0 auto; /* Centers the content */
+    padding: 4rem 2rem;
+    /* REMOVED the dashed border */
+}
+
+/* NEW: Alternating section styles.
+   This makes every 'even' section (2nd, 4th) a white card.
+*/
+.content-section:nth-of-type(even) {
+    background-color: var(--white);
+    border-radius: 15px; /* Softer corners */
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05); /* Softer shadow */
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* ---------------------------------
+   Icon Styles (NEW)
+   ---------------------------------
+*/
+.icon-list {
+    list-style-type: none; /* Removes bullets */
+    padding-left: 0;
+}
+
+.icon-list li {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+}
+
+.icon-list i {
+    color: var(--accent-pink-dark);
+    width: 30px; /* Aligns icons neatly */
+    text-align: center;
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+.cta-button i {
+    margin-right: 10px; /* Space between icon and text */
+}
+
+
+/* ---------------------------------
+   Home Section
+   ---------------------------------
+*/
+#home {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.profile-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; 
+    object-fit: cover;
+    border: 5px solid var(--accent-pink);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* NEW: Soft shadow for photo */
+}
+
+#home h1 {
+    margin-bottom: 0.5rem;
+}
+
+#home .subtitle {
+    font-size: 1.2rem;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+#home blockquote {
+    font-size: 1.1rem;
+    font-style: italic;
+    padding: 1rem 1.5rem;
+    border-left: 5px solid var(--accent-mint);
+    background-color: var(--white);
+    border-radius: 5px;
+    margin-top: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* NEW: Soft shadow for quote */
+}
+
+/* ---------------------------------
+   Coursework & Projects
+   ---------------------------------
+*/
+.course-grid,
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.course-card,
+.project-card {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid var(--accent-pink);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* This targets cards that are inside an alternating white section */
+.content-section:nth-of-type(even) .course-card,
+.content-section:nth-of-type(even) .project-card {
+    background-color: #fdfdfd; /* Makes them stand out from the white bg */
+    border: 1px solid #f0f0f0;
+}
+
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.project-card p:last-of-type {
+    margin-bottom: 1rem;
+}
+
+.project-card a {
+    display: inline-block;
+    background-color: var(--accent-mint);
+    color: var(--text-charcoal);
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.project-card a:hover {
+    background-color: #b9e8de;
+}
+
+
+/* ---------------------------------
+   Journey (Vlog)
+   ---------------------------------
+*/
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    background: #f0f0f0;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* NEW: Shadow for video */
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ---------------------------------
+   Contact Section
+   ---------------------------------
+*/
+#contact {
+    text-align: center;
+}
+
+.contact-links {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent-pink);
+    color: var(--text-charcoal);
+    padding: 1rem 2rem;
+    border-radius: 50px; /* Pill shape */
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.cta-button:hover {
+    background-color: var(--accent-pink-dark);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transform: translateY(-3px);
+}
+
+/* ---------------------------------
+   Footer
+   ---------------------------------
+*/
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--accent-pink);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+}
+
+
+/* ---------------------------------
+   NEW: Animation Keyframe
+   ---------------------------------
+*/
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------------------------------
+   Responsive Design (for Mobile)
+   ---------------------------------
+*/
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .content-section {
+        padding: 3rem 1rem;
+    }
+    
+    /* NEW: Remove extra margins on mobile for the cards */
+    .content-section:nth-of-type(even) {
+        margin-top: 0;
+        margin-bottom: 0;
+        border-radius: 0;
+    }
+
+    .course-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-links {
+        flex-direction: column;
+    }
+}
